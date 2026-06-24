@@ -1,0 +1,41 @@
+ingestion:
+  root_path: "data"
+
+chunking:
+  max_chunk_size: 1200
+  chunk_overlap: 200
+  min_chunk_size: 300
+
+database:
+  host: "localhost"
+  port: 55432
+  dbname: "rag"
+  user: "postgres"
+  password: "postgres"
+
+embedding:
+  model_name: "BAAI/bge-m3"
+  dimension: 1024
+
+indexing:
+  batch_size: 32
+
+retrieval:
+  default_top_k: 5
+  default_search_mode: "hybrid"
+  default_rrf_k: 60
+
+reranking:
+  enabled: false
+  model_name: "BAAI/bge-reranker-v2-m3"
+
+context_assembly:
+  max_context_chars: 4000
+  max_blocks: 5
+
+generation:
+  base_url: "http://localhost:11434/v1"
+  model: "qwen2.5:3b-instruct-q5_K_M"
+  temperature: 0.1
+  max_output_tokens: 512
+  timeout_seconds: 1800

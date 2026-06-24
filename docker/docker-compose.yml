@@ -1,0 +1,41 @@
+﻿services:
+  postgres:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: newrag-postgres:pg17
+    container_name: postgres-pgvector
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_textsearch
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: rag
+    ports:
+      - "55432:5432"
+    volumes:
+      - postgres_pgvector_data:/var/lib/postgresql/data
+      - ../sql/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: newrag-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    environment:
+      OLLAMA_LOAD_TIMEOUT: 30m
+      OLLAMA_KEEP_ALIVE: 30m
+
+volumes:
+  postgres_pgvector_data:
+  ollama_data:
